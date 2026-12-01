@@ -2,6 +2,12 @@
 
 Each version is a git tag, such as `v0.5.2`. The GitHub Action is pinned by that tag.
 
+## Unreleased
+
+### Added
+
+- An icon for plugin directories, `.claude-plugin/icon.png`.
+
 ## 0.5.11 - 2026-11-27
 
 ### Added
