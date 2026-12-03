@@ -13,7 +13,7 @@ A test checks the cases that someone thought to write. Formal verification check
 
 Answer from the codebase, and ask the user only what you cannot observe. If the user named an area or a bug, start there.
 
-First find out how current the checkout is. When it has a remote, fetch it, and for a fork also the project that it was forked from (`gh repo view --json parent`), and count the commits on their default branch that the checkout does not have. When it is behind, tell the user how far, and ask whether to verify the checkout or the latest code. Work on old code can find bugs that are already fixed. When the user chose the checkout already, or you may not reach the remote, skip the fetch, and say in the hand-off that the checkout was not compared with newer code.
+First find out how current the checkout is. When it has a remote, fetch it, and for a fork also the project that it was forked from (`gh repo view --json parent`), and count the commits on their default branch that the checkout does not have. When it is behind, tell the user how far, and ask whether to verify the checkout or the latest code. Work on old code can find bugs that are already fixed. When the user chose the checkout already, or you may not reach the remote, skip the fetch, and say in the hand-off that the checkout was not compared with newer code. When the code is not in git, record its revision in whatever way the checkout allows, and make the patches of this skill in a scratch copy with `git init`.
 
 Then read each `VERIFY.md` in the repo. A rule that a record covers already is not a target. A new path to the state that a model covers, such as a second caller of the same lock or another writer of the same field, goes into that model as new steps, and its code into that record: two models of one state drift apart, and neither shows how the paths interleave. A target on other state gets a record of its own, in a folder of its own.
 
@@ -27,6 +27,8 @@ When you add a path to a model:
 A good target is a promise the code makes, where a break harms users and tests rarely reach the case that breaks it. Choose the strongest such target in the repo, not the one that is easiest to verify.
 
 Before you build anything, check the target against the tests. Find the test that comes closest to the promise, and name what it asserts and the case that it does not reach, such as "the bank accepted the charge, but the confirmation timed out". When no test comes close, say that. When you cannot name a case that the tests miss, the tests may already cover the promise: say so, and choose another target unless the user named this one.
+
+A security rule is a good target too: who may reach which state, such as a page behind a login or a second factor. Then the promise is the guard, the case to find is a path that goes around it, and the attacker is one of the actors of the model, with every step that an outsider can take. Such code often has no test at all.
 
 ## Let the question choose the tool
 
@@ -83,6 +85,7 @@ The record also holds:
 - the steps for a change to the covered code, as described below;
 - each deliberate break and the rules it must break;
 - the known weaknesses of the design: each case that the verification includes and shows to break, how to see it, and the harm;
+- the bounds, with one sentence on why they are enough, such as "two sessions show every order of two requests, and a third adds no new kind of step". A reader who sees a few hundred states asks first whether the model is too small to mean anything;
 - what the check does not cover.
 
 The steps for a change serve an author, and a reviewer of a change that has not landed yet. A change that landed without a recheck goes to `maintain-formal-verification`, so say that in the record. The steps are: update the verification from the code, run the check, replay a failure against the code to tell a bug from a modeling error, confirm that the check can still fail, and only then sync. The record also says these three things:
@@ -97,6 +100,15 @@ If the check is a TLA+ model, tell the next agent to run it with the [`tla-check
 Give the model a switch for each deliberate break that you used to show a rule failing: a `Faults` constant that is `{}` in the committed config. `tla-check` and the CI action switch a fault on by that name. A check that runs the real code has no such switch: keep each break as a patch file next to the record, and list it with the test that must fail. Keep a fix that shows that a broken rule can hold as a patch too, and make the break of that rule on top of the fix. When the fix would be a redesign, a `Fixes` switch of the model is enough: say in the record which rules were shown to hold on patched code and which only in the model. Make a patch in a scratch copy of the files as they are now, committed or not: commit them there first, then make the break, and take the patch with `git diff --src-prefix=a/ --dst-prefix=b/`. Commit or reset before each further patch, so that a patch holds only its own change. A break that was made on top of a fix applies only after the patch of the fix: say so in the record. Say there too how each patch was made, because a refactor of the covered code can stop a patch from applying, and the next agent must make it again. The two prefixes keep the patch the same under every git config. Apply a patch in a scratch copy, never in the working tree. Check that it applied, with `git status --short`, before you read a pass as a fault that the check missed. List each fault in the record with the rules it must break, so that the next agent can confirm in one run each that the check can still fail. Also list each step that never runs in the committed config, with the reason, such as a step behind a switch that is off. Any other step that never runs is an error in the model.
 
 Then write a project-local skill that only points at the record. Put it where your agent reads project skills: `.claude/skills/<name>/SKILL.md` for Claude Code, and `.agents/skills/<name>/SKILL.md` for Codex, Pi, and most other agents. Write the one for the agent that you are, and the other one too when the repo already has its folder. Its frontmatter names the covered files and functions and says when to use it, because without frontmatter the skill never registers. Its body is one line that tells the agent to read the record and follow it. Run `git check-ignore -q` on that file. If it exits 0, git ignores the file here, so say in the hand-off that the pointer stays on this machine and the record is what is shared. The same holds when the user's or the repo's rules say not to commit such folders.
+
+## When the code is not yours to change
+
+In an audit, you may not write into the tree, and no one may maintain the record after you. Then:
+
+- Keep the record, the model, and every script in a folder outside the code. The paths under `covered:` are still from the root of the code, and `drift.sh` runs from there with the path of the record.
+- Write no project-local skill.
+- The code cannot log its steps, so there is no trace check. Tie the model to the code by a replay: run the counterexample against the unchanged code, with a script that loads the code's own modules or a request to a test instance, and keep the script next to the record. Say for each claim whether it rests on the model or on the run. A model check alone is no evidence about the running code.
+- The test by a cold reader still applies when someone will run the check again, with a scratch copy of the code. When the record is only evidence for a report, say in the hand-off that no reader tested it.
 
 ## Prove it before you hand off
 

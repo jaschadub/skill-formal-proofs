@@ -10,8 +10,12 @@
 set -eu
 [ $# -ge 3 ] || { echo "usage: sh fault.sh SPEC.tla FAULT RULE [CONFIG.cfg] [extra TLC options]" >&2; exit 2; }
 here=$(cd "$(dirname "$0")" && pwd)
-spec=$1; fault=$2; rule=$3; shift 3
-case ${1:--} in -*) cfg=${spec%.tla}.cfg ;; *) cfg=$1; shift ;; esac
+spec=$1; shift
+# The config may also come second, where check.sh takes it.
+case $1 in *.cfg) cfg=$1; shift ;; *) cfg= ;; esac
+[ $# -ge 2 ] || { echo "usage: sh fault.sh SPEC.tla FAULT RULE [CONFIG.cfg] [extra TLC options]" >&2; exit 2; }
+fault=$1; rule=$2; shift 2
+[ -n "$cfg" ] || case ${1:--} in -*) cfg=${spec%.tla}.cfg ;; *) cfg=$1; shift ;; esac
 [ -f "$cfg" ] || { echo "fault.sh: no such file: $cfg" >&2; exit 2; }
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT

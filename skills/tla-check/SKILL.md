@@ -72,7 +72,7 @@ A pass counts only if the check can fail. A model shows that with a switch for e
 sh <skill dir>/fault.sh SPEC.tla FAULT RULE [CONFIG.cfg] [extra TLC options]
 ```
 
-The script checks a copy of the config with `Faults = {"FAULT"}` and with RULE as its only rule. For a fault that must break two rules, run it once for each.
+The config can also come second, where `check.sh` takes it. The script checks a copy of the config with `Faults = {"FAULT"}` and with RULE as its only rule. For a fault that must break two rules, run it once for each.
 
 | Exit code | Meaning |
 |-----------|---------|

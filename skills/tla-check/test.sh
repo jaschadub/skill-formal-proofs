@@ -61,6 +61,9 @@ fault() {
 fault 0 "$dir/Faulty.tla" too_far AtMostThree
 grep -q '^ok: fault too_far breaks AtMostThree' "$dir/out" || { cat "$dir/out"; echo "FAIL: no verdict for a fault that breaks its rule" >&2; exit 1; }
 # The rule that is listed second is checked alone, so the first one cannot stand in for it.
+# The config is also taken second, where check.sh takes it.
+fault 0 "$dir/Faulty.tla" "$dir/Faulty.cfg" too_far AtMostThree
+fault 2 "$dir/Faulty.tla" "$dir/Faulty.cfg" too_far
 fault 1 "$dir/Faulty.tla" too_far NotNegative
 grep -q '^FAIL: NotNegative holds with fault too_far on' "$dir/out" || { cat "$dir/out"; echo "FAIL: a rule that the fault does not break is not reported" >&2; exit 1; }
 fault 1 "$dir/Faulty.tla" no_such_fault AtMostThree

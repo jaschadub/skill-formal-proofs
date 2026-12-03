@@ -7,6 +7,11 @@ Each version is a git tag, such as `v0.5.2`. The GitHub Action is pinned by that
 ### Added
 
 - An icon for plugin directories, `.claude-plugin/icon.png`.
+- Lessons from a security audit of code in three languages that used the plugin: a security rule as a target with the attacker as an actor, a section for code that is not yours to change (record outside the tree, a replay in place of a trace check), code that is not in git, why the bounds are enough as a line of the record, and a counterexample as numbered steps with file and line in a report.
+
+### Changed
+
+- `fault.sh` also takes the config second, where `check.sh` takes it.
 
 ## 0.5.11 - 2026-11-27
 

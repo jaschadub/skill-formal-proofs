@@ -13,6 +13,7 @@ A check of an old checkout, of one path, or of a model can find a bug that the p
 - **Look for other code that keeps the same rule.** Before you call a broken rule a bug or say how bad it is, search for every other place that enforces it, such as a second listener, a periodic scan, or a check on the server. Confirm that such code runs in the case that breaks: a scan can look up the wrong key and find nothing. Say which cases still break, and rate the finding by those.
 - **Give each finding a test of its own.** Write the smallest test that shows the bug on the real code, without the model or the harness, so that a maintainer can run it on their own branch. It fails now and passes after a fix. Name the versions where you ran it. This is a second test next to the one that the record keeps: the record's test passes while the bug is there, and lives in the repo. This one fails now, needs only the project's own test setup, and lives next to the report.
 - **One report for what one fix closes.** Put findings that one fix would close into one report, and a finding with another fix or another route, such as a security bug, into a report of its own. A weakness of the design that breaks no promise of the project is a note in the report, not a finding.
+- **Tell the path in the code's words.** Write the counterexample as numbered steps, each with the file and line at the version that you name, and with no name from the model. A reader of the report has not seen the model.
 
 ## Keep a security bug private
 
