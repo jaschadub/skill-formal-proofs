@@ -2,7 +2,7 @@
 
 Each version is a git tag, such as `v0.5.2`. The GitHub Action is pinned by that tag.
 
-## Unreleased
+## 0.5.12 - 2026-12-03
 
 ### Added
 
