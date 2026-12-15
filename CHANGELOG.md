@@ -2,6 +2,12 @@
 
 Each version is a git tag, such as `v0.5.2`. The GitHub Action is pinned by that tag.
 
+## Unreleased
+
+### Added
+
+- In `create-formal-verification`: how true each mapping from code to model is, as a column of the record; one label for each path that breaks a rule (confirmed, suspected, modeling error, input that no caller passes, tool failure); and a rule that runs of the real code touch only scratch state.
+
 ## 0.5.12 - 2026-12-03
 
 ### Added
