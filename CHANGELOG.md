@@ -2,6 +2,12 @@
 
 Each version is a git tag, such as `v0.5.2`. The GitHub Action is pinned by that tag.
 
+## 0.5.14 - 2026-12-18
+
+### Fixed
+
+- The Codex manifest names the logo. Before, Codex showed a blank icon.
+
 ## 0.5.13 - 2026-12-15
 
 ### Added

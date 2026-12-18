@@ -1,6 +1,6 @@
 {
   "name": "formal-proofs",
-  "version": "0.5.13",
+  "version": "0.5.14",
   "description": "Formally verify the code where a bug costs the most, and keep that verification true to the code as it changes. Includes a Java-only TLA+ checker.",
   "author": {
     "name": "Jascha Wanger",
@@ -28,6 +28,8 @@
       "Read",
       "Write"
     ],
-    "websiteURL": "https://github.com/jaschadub/skill-formal-proofs"
+    "websiteURL": "https://github.com/jaschadub/skill-formal-proofs",
+    "composerIcon": "./docs/logo.png",
+    "logo": "./docs/logo.png"
   }
 }
